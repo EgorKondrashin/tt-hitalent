@@ -63,7 +63,7 @@ target-version = "py313"
 line-length = 120
 exclude = [
   ".venv",
-  "alembic/versions/"
+  "migrations/versions/"
 ]
 lint.ignore = [
   "ANN401", # Dynamically typed expressions (typing.Any) are disallowed
