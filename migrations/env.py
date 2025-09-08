@@ -1,5 +1,6 @@
 import asyncio  # noqa: INP001
 from logging.config import fileConfig
+import os
 
 from alembic import context
 from sqlalchemy.engine import Connection
@@ -36,7 +37,11 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 def run_migrations() -> None:
-    asyncio.run(run_migrations_online(get_env_settings().postgres_dsn.get_secret_value()))
+    if 'PYTEST_CURRENT_TEST' in os.environ:
+        postgres_dsn = 'postgresql+asyncpg://postgres:postgres@localhost:5431/test_db'
+    else:
+        postgres_dsn = get_env_settings().postgres_dsn.get_secret_value()
+    asyncio.run(run_migrations_online(postgres_dsn))
 
 
 if context.is_offline_mode():

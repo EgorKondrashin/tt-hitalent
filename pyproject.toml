@@ -30,11 +30,16 @@ security = [
 ]
 
 tests-project = [
+    "docker>=7.1.0",
+    "httpx>=0.28.1",
+    "polyfactory>=2.22.2",
     "pytest>=8.3.5",
+    "pytest-asyncio==0.26.0",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.mypy]
 python_version = 3.13

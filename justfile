@@ -41,7 +41,7 @@ bandit:
 # Run project tests
 [group('run-time')]
 test:
-    pytest -vs -n logical ./{{ TESTS_DIR }}
+    pytest -vs ./{{ TESTS_DIR }}
 
 # Build local environment
 [group('run-time')]
