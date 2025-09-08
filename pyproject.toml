@@ -3,7 +3,13 @@ name = "tasks-yougile1"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "asyncpg>=0.30.0",
+    "fastapi>=0.116.1",
+    "pydantic-settings>=2.10.1",
+    "sqlalchemy>=2.0.43",
+    "uvicorn>=0.35.0",
+]
 
 [dependency-groups]
 dev = [
@@ -14,9 +20,13 @@ lint = [
     "mypy>=1.15.0",
     "ruff>=0.11.6",
 ]
+
+migration = [
+    "alembic>=1.16.5",
+]
+
 security = [
     "bandit>=1.8.3",
-    "safety>=3.3.1",
 ]
 
 tests-project = [
@@ -149,4 +159,3 @@ exclude_lines = [
     "raise NotImplementedError",
     "return NotImplemented"
 ]
-

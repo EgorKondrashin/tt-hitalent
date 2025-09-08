@@ -1,0 +1,2 @@
+class HitalentException(Exception):
+    pass
