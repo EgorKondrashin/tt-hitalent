@@ -45,6 +45,12 @@ just build-local
 docker compose -f .docker/local/docker-compose.yaml --env-file .docker/local/docker-compose-variables.env up -d --remove-orphans --build
 ```
 
+### Применение миграций
+После запуска контейнера, необходимо применить миграции
+```bash
+alembic upgrade head
+```
+
 API будет доступно по адресу: http://localhost
 
 ## Интерактивная документация
